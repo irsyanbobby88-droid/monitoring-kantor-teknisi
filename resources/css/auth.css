@@ -1,0 +1,1076 @@
+/* ===========================================================
+   Halaman masuk — kaca susu, aksen merah, satu kolom ponsel.
+   Memakai token dan bahasa visual aplikasi lapangan (.tkn-*) agar
+   teknisi merasa masih di aplikasi yang sama.
+   =========================================================== */
+
+html[data-app='auth'] {
+  color-scheme: light;
+}
+
+html[data-app='auth'] body {
+  background: #edf1f8;
+}
+
+.auth-page {
+  --auth-ink: #141c2b;
+  --auth-lembut: #5b6678;
+  --auth-redup: #8b97a9;
+  --auth-merah: #e2231a;
+  --auth-garis: rgba(20, 28, 43, 0.1);
+  --auth-bayang: 0 26px 60px rgba(31, 42, 68, 0.14);
+
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(26px, env(safe-area-inset-top)) 20px calc(26px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background:
+    radial-gradient(88% 46% at 4% 0%, rgba(226, 35, 26, 0.17), transparent 62%),
+    radial-gradient(84% 44% at 98% 4%, rgba(125, 211, 252, 0.36), transparent 64%),
+    linear-gradient(180deg, #f5f8fc 0%, #e6ecf6 58%, #e9eef7 100%);
+  color: var(--auth-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+  box-sizing: border-box;
+}
+
+.auth-page h1,
+.auth-page h2,
+.auth-page p {
+  margin: 0;
+}
+
+.auth-page :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.auth-page input {
+  font: inherit;
+  color: inherit;
+}
+
+.auth-page :focus-visible {
+  outline: 2px solid var(--auth-merah);
+  outline-offset: 3px;
+}
+
+/* Cahaya lembut di latar; tidak menyentuh interaksi. */
+.auth-halo {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(6px);
+}
+
+.auth-halo.satu {
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(255, 213, 168, 0.55), transparent 68%);
+}
+
+.auth-halo.dua {
+  width: 300px;
+  height: 300px;
+  bottom: -140px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(186, 220, 255, 0.6), transparent 70%);
+}
+
+.auth-kolom {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: auth-naik 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-naik {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-kolom {
+    animation: none;
+  }
+}
+
+/* Merek diletakkan tenang di atas, sebelum pembuka jam. */
+.auth-merek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--auth-ink);
+}
+
+.auth-merek-tanda {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #f05252, #e2231a);
+  box-shadow: 0 2px 6px rgba(226, 35, 26, 0.4);
+}
+
+/* Pembuka: jam dan tanggal hari ini, lalu sapaan shift. */
+.auth-sapa-rumah {
+  padding-left: 4px;
+}
+
+.auth-jam {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--auth-ink);
+}
+
+.auth-tanggal {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7789;
+}
+
+.auth-sapa {
+  margin-top: 16px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+/* Kartu kaca, satu-satunya panel di halaman. */
+.auth-kartu {
+  position: relative;
+  padding: 24px 20px 20px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.54));
+  box-shadow:
+    var(--auth-bayang),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(1.35);
+  -webkit-backdrop-filter: blur(24px) saturate(1.35);
+}
+
+
+.auth-kepala h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.auth-kepala p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--auth-lembut);
+}
+
+.auth-kabar {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(87, 217, 163, 0.4);
+  background: rgba(87, 217, 163, 0.18);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #14654a;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.auth-medan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-medan label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--auth-lembut);
+}
+
+.auth-medan input,
+.auth-sandi input {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border-radius: 15px;
+  border: 1px solid var(--auth-garis);
+  background: rgba(255, 255, 255, 0.74);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--auth-ink);
+  box-shadow: inset 0 1px 2px rgba(20, 28, 43, 0.05);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.auth-medan input::placeholder,
+.auth-sandi input::placeholder {
+  color: rgba(107, 119, 137, 0.6);
+  font-weight: 400;
+}
+
+.auth-medan input:focus,
+.auth-sandi input:focus,
+.auth-medan input:focus-visible,
+.auth-sandi input:focus-visible {
+  outline: none;
+  background: #ffffff;
+  border-color: rgba(226, 35, 26, 0.55);
+  box-shadow: 0 0 0 4px rgba(226, 35, 26, 0.14);
+}
+
+.auth-medan input[aria-invalid='true'],
+.auth-sandi input[aria-invalid='true'] {
+  border-color: rgba(185, 59, 18, 0.45);
+}
+
+.auth-sandi {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-sandi input {
+  padding-right: 56px;
+}
+
+.auth-lihat {
+  position: absolute;
+  right: 6px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #6b7789;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.auth-lihat:hover {
+  background: rgba(20, 28, 43, 0.06);
+  color: var(--auth-ink);
+}
+
+.auth-lihat svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-galat {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #b93b12;
+}
+
+.auth-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 2px;
+}
+
+.auth-ingat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--auth-lembut);
+  cursor: pointer;
+}
+
+.auth-ingat input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border: 1.5px solid rgba(20, 28, 43, 0.22);
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.auth-ingat input:checked {
+  border-color: var(--auth-merah);
+  background-color: var(--auth-merah);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px 13px;
+}
+
+.auth-ingat input:focus-visible {
+  outline: 2px solid rgba(226, 35, 26, 0.6);
+  outline-offset: 2px;
+}
+
+.auth-tautan {
+  padding: 6px 2px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b91c1c;
+  text-decoration: none;
+}
+
+.auth-tautan:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-masuk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+  border-radius: 16px;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  color: #ffffff;
+  background: linear-gradient(180deg, #f05252, #e2231a);
+  box-shadow:
+    0 14px 26px rgba(226, 35, 26, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition:
+    filter 0.18s ease,
+    transform 0.12s ease,
+    box-shadow 0.2s ease;
+}
+
+.auth-masuk:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow:
+    0 18px 32px rgba(226, 35, 26, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.auth-masuk:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-masuk:disabled {
+  opacity: 0.72;
+  cursor: progress;
+}
+
+.auth-bantuan {
+  margin-top: 20px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--auth-redup);
+}
+
+/* Email terkunci pada formulir atur ulang kata sandi. */
+.auth-medan input[readonly] {
+  background: rgba(20, 28, 43, 0.04);
+  color: var(--auth-lembut);
+  cursor: default;
+}
+
+/* Daftar akun demo di lingkungan lokal. */
+.auth-kosong {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--auth-lembut);
+}
+
+.auth-kosong code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(20, 28, 43, 0.07);
+  font-size: 12px;
+}
+
+.auth-demo-daftar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-demo-akun {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--auth-garis);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.auth-demo-info {
+  min-width: 0;
+}
+
+.auth-demo-nama {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--auth-ink);
+}
+
+.auth-demo-peran {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(226, 35, 26, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #b91c1c;
+}
+
+.auth-demo-email {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--auth-lembut);
+}
+
+.auth-demo-masuk {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #f05252, #e2231a);
+  box-shadow: 0 8px 18px rgba(226, 35, 26, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.auth-demo-masuk:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.auth-demo-masuk:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-demo-masuk:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.auth-kaki {
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #6b7789;
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .auth-kolom {
+    max-width: 440px;
+    gap: 26px;
+  }
+
+  .auth-jam {
+    font-size: 46px;
+  }
+
+  .auth-sapa {
+    font-size: 22px;
+  }
+}
+
+/* ===========================================================
+   Portal masuk kantor (dashboard backend) — gelap.
+   Memakai token --bg-deep / --yellow / --blue dari base.css
+   agar terasa seperti panel kendali, bukan aplikasi lapangan.
+   =========================================================== */
+
+html[data-app='auth-kantor'] {
+  color-scheme: dark;
+}
+
+html[data-app='auth-kantor'] body {
+  background: #0b101a;
+}
+
+.bkk-page {
+  --bkk-ink: #f3f6fb;
+  --bkk-lembut: rgba(243, 246, 251, 0.62);
+  --bkk-redup: rgba(243, 246, 251, 0.42);
+  --bkk-garis: rgba(255, 255, 255, 0.1);
+  --bkk-kartu: rgba(255, 255, 255, 0.055);
+  --bkk-kartu-kuat: rgba(255, 255, 255, 0.09);
+  --bkk-kuning: #f6c453;
+  --bkk-biru: #67b7ff;
+
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 40% at 12% 0%, rgba(246, 196, 83, 0.12), transparent 62%),
+    radial-gradient(55% 45% at 92% 8%, rgba(103, 183, 255, 0.14), transparent 64%),
+    linear-gradient(180deg, #0d1322 0%, #0b101a 62%, #080d17 100%);
+  color: var(--bkk-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bkk-page *,
+.bkk-page *::before,
+.bkk-page *::after {
+  box-sizing: border-box;
+}
+
+.bkk-page h1,
+.bkk-page h2,
+.bkk-page p {
+  margin: 0;
+}
+
+.bkk-page :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bkk-page :focus-visible {
+  outline: 2px solid var(--bkk-kuning);
+  outline-offset: 3px;
+}
+
+.bkk-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bkk-glow-a {
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(246, 196, 83, 0.16), transparent 68%);
+}
+
+.bkk-glow-b {
+  width: 520px;
+  height: 520px;
+  bottom: -220px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(103, 183, 255, 0.14), transparent 70%);
+}
+
+.bkk-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(75% 55% at 50% 35%, black, transparent 78%);
+}
+
+.bkk-shell {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  padding: 40px 22px 28px;
+}
+
+.bkk-merek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--bkk-ink);
+}
+
+.bkk-merek-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #f6c453, #67b7ff);
+  box-shadow: 0 2px 8px rgba(246, 196, 83, 0.35);
+}
+
+.bkk-eyebrow {
+  margin-top: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bkk-kuning);
+}
+
+.bkk-hero {
+  margin-top: 10px;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.bkk-hero-aksen {
+  color: var(--bkk-biru);
+}
+
+.bkk-lead {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--bkk-lembut);
+  max-width: 42ch;
+}
+
+.bkk-fitur {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.bkk-fitur-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--bkk-garis);
+  background: var(--bkk-kartu);
+  backdrop-filter: blur(18px);
+}
+
+.bkk-fitur-item dt {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--bkk-ink);
+}
+
+.bkk-fitur-item dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--bkk-lembut);
+}
+
+.bkk-panel {
+  width: 100%;
+}
+
+.bkk-panel-inner {
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--bkk-garis);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.045));
+  box-shadow: 0 24px 80px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(24px) saturate(1.25);
+}
+
+.bkk-panel-foot {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--bkk-redup);
+}
+
+.bkk-link {
+  font-weight: 700;
+  color: var(--bkk-kuning);
+  text-decoration: none;
+}
+
+.bkk-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bkk-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 22px 22px;
+  font-size: 12px;
+  color: var(--bkk-lembut);
+}
+
+.bkk-footer-muted {
+  color: var(--bkk-redup);
+}
+
+/* Form di dalam panel gelap: override token .auth-* per portal. */
+.bkk-page .auth-kepala h2 {
+  color: var(--bkk-ink);
+}
+
+.bkk-page .auth-kepala p {
+  color: var(--bkk-lembut);
+}
+
+.bkk-panel-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bkk-kuning);
+}
+
+.bkk-kepala h2 {
+  margin-top: 6px;
+}
+
+.bkk-kabar {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(87, 217, 163, 0.35);
+  background: rgba(87, 217, 163, 0.14);
+  font-size: 13px;
+  color: #9be7c9;
+}
+
+.bkk-form .auth-form {
+  margin-top: 18px;
+}
+
+.bkk-page .auth-form {
+  --auth-ink: #f3f6fb;
+  --auth-lembut: rgba(243, 246, 251, 0.62);
+  --auth-redup: rgba(243, 246, 251, 0.42);
+  --auth-merah: #f6c453;
+  --auth-garis: rgba(255, 255, 255, 0.14);
+}
+
+.bkk-page .auth-medan input,
+.bkk-page .auth-sandi input {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--bkk-ink);
+  border-color: var(--bkk-garis);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.bkk-page .auth-medan input::placeholder,
+.bkk-page .auth-sandi input::placeholder {
+  color: rgba(243, 246, 251, 0.35);
+}
+
+.bkk-page .auth-medan input:focus,
+.bkk-page .auth-sandi input:focus {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(246, 196, 83, 0.55);
+  box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.16);
+}
+
+.bkk-page .auth-lihat {
+  color: var(--bkk-lembut);
+}
+
+.bkk-page .auth-lihat:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--bkk-ink);
+}
+
+.bkk-page .auth-galat {
+  color: #ff9d8a;
+}
+
+.bkk-page .auth-ingat {
+  color: var(--bkk-lembut);
+}
+
+.bkk-page .auth-ingat input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.bkk-page .auth-ingat input:checked {
+  border-color: var(--bkk-kuning);
+  background-color: var(--bkk-kuning);
+}
+
+.bkk-page .auth-tautan {
+  color: var(--bkk-kuning);
+}
+
+.bkk-page .auth-masuk {
+  background: linear-gradient(180deg, #ffd98a, #f6c453);
+  color: #1c1c1c;
+  box-shadow: 0 14px 28px rgba(246, 196, 83, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.bkk-page .auth-masuk:hover:not(:disabled) {
+  box-shadow: 0 18px 34px rgba(246, 196, 83, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.bkk-page .auth-bantuan {
+  color: var(--bkk-redup);
+}
+
+@media (min-width: 880px) {
+  .bkk-shell {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 44px;
+  }
+
+  .bkk-fitur {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+}
+
+/* Halaman pilih portal (/login). */
+html[data-app='auth-pilih'] {
+  color-scheme: light;
+}
+
+html[data-app='auth-pilih'] body {
+  background: #edf1f8;
+}
+
+.auth-pilih {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-pilih-kepala {
+  text-align: left;
+}
+
+.auth-pilih-eyebrow {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.auth-pilih-judul {
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: var(--auth-ink);
+}
+
+.auth-pilih-lead {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--auth-lembut);
+  max-width: 52ch;
+}
+
+.auth-pilih-kabar {
+  margin-top: 0;
+}
+
+.auth-pilih-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.auth-pilih-kartu {
+  display: block;
+  padding: 22px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  box-shadow: var(--auth-bayang), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(24px) saturate(1.35);
+  color: var(--auth-ink);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.auth-pilih-kartu:hover {
+  transform: translateY(-2px);
+  border-color: rgba(226, 35, 26, 0.35);
+}
+
+.auth-pilih-kartu:focus-visible {
+  outline: 2px solid var(--auth-merah);
+  outline-offset: 3px;
+}
+
+.auth-pilih-kartu.kantor {
+  background: linear-gradient(160deg, #131c2e, #0b101a);
+  color: #f3f6fb;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 26px 60px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.auth-pilih-kartu.kantor:hover {
+  border-color: rgba(246, 196, 83, 0.45);
+}
+
+.auth-pilih-kartu.kantor .auth-pilih-desc,
+.auth-pilih-kartu.kantor .auth-pilih-label {
+  color: rgba(243, 246, 251, 0.62);
+}
+
+.auth-pilih-kartu.kantor .auth-pilih-cta {
+  color: #f6c453;
+}
+
+.auth-pilih-ikon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(226, 35, 26, 0.1);
+  color: #b91c1c;
+}
+
+.auth-pilih-kartu.kantor .auth-pilih-ikon {
+  background: rgba(246, 196, 83, 0.14);
+  color: #f6c453;
+}
+
+.auth-pilih-ikon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.auth-pilih-label {
+  margin-top: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b7789;
+}
+
+.auth-pilih-nama {
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
+.auth-pilih-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--auth-lembut);
+}
+
+.auth-pilih-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+.auth-pilih-cta svg {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-pilih-demo {
+  font-size: 13px;
+  color: var(--auth-redup);
+}
+
+@media (min-width: 720px) {
+  .auth-pilih-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Sub-label merek pada portal teknisi. */
+.auth-merek-sub {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(226, 35, 26, 0.1);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #b91c1c;
+}

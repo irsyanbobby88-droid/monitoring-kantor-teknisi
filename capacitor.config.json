@@ -1,0 +1,13 @@
+{
+  "appId": "com.fieldstats.teknisi",
+  "appName": "Fieldstats Teknisi",
+  "webDir": "public",
+  "server": {
+    "url": "https://43916f7f3e434e.app.lhr.life",
+    "cleartext": true,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

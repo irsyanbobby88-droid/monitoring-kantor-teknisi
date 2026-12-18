@@ -1,0 +1,104 @@
+:root {
+  /* Glassy Dashboard v57 — deep midnight glass with frosted ice surfaces */
+  --bg-deep: #0b101a;
+  --bg-panel: rgba(255, 255, 255, 0.055);
+  --bg-panel-strong: rgba(255, 255, 255, 0.09);
+  --bg-panel-hover: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f3f6fb;
+  --text-muted: rgba(243, 246, 251, 0.62);
+  --text-dim: rgba(243, 246, 251, 0.4);
+  --yellow: #f6c453;
+  --blue: #67b7ff;
+  --lime: #b8f28a;
+  --emerald: #57d9a3;
+  --red-soft: #ff8a8a;
+  --accent: #7dd3fc;
+  --accent-glow: rgba(125, 211, 252, 0.18);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 24px 80px rgba(2, 6, 23, 0.55);
+  --shadow: 0 20px 60px rgba(2, 6, 23, 0.5);
+  --radius: 16px;
+  --radius-sm: 12px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg-deep);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-deep);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #f2c94c;
+  color: #1c1c1c;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}

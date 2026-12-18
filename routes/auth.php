@@ -1,0 +1,74 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Auth\EmailVerificationNotificationController;
+use App\Http\Controllers\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\VerifyEmailController;
+use Illuminate\Support\Facades\Route;
+
+// /login = pemilih portal; login sungguhan terpisah per portal.
+Route::get('login', [AuthenticatedSessionController::class, 'choose'])
+    ->name('login');
+
+Route::middleware('guest:teknisi')->group(function () {
+    Route::get('masuk-teknisi', [AuthenticatedSessionController::class, 'createTeknisi'])
+        ->name('login.teknisi');
+
+    Route::post('masuk-teknisi', [AuthenticatedSessionController::class, 'storeTeknisi'])
+        ->name('login.teknisi.store');
+});
+
+Route::middleware('guest:kantor')->group(function () {
+    Route::get('masuk-kantor', [AuthenticatedSessionController::class, 'createKantor'])
+        ->name('login.kantor');
+
+    Route::post('masuk-kantor', [AuthenticatedSessionController::class, 'storeKantor'])
+        ->name('login.kantor.store');
+
+    Route::get('register', [RegisteredUserController::class, 'create'])
+        ->name('register');
+
+    Route::post('register', [RegisteredUserController::class, 'store']);
+});
+
+Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
+    ->name('password.request');
+
+Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+    ->name('password.email');
+
+Route::get('reset-password/{token}', [NewPasswordController::class, 'create'])
+    ->name('password.reset');
+
+Route::post('reset-password', [NewPasswordController::class, 'store'])
+    ->name('password.store');
+
+// Logout tidak memakai middleware auth agar bisa dipanggil dari portal mana pun;
+// controller hanya mengakhiri guard portal yang diminta.
+Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->name('logout');
+
+Route::middleware('auth:kantor')->group(function () {
+    Route::get('verify-email', EmailVerificationPromptController::class)
+        ->name('verification.notice');
+
+    Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+
+    Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+
+    Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
+        ->name('password.confirm');
+
+    Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
+
+    Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+});
